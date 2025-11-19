@@ -1,7 +1,7 @@
 // Mostly from packages/cli/test/helpers/setup-unit-fixture.ts
 
-import path from 'path';
-import fs from 'fs-extra';
+import path from 'node:path';
+import { writeFileSync, realpathSync, mkdirSync } from 'node:fs';
 // @ts-expect-error Missing types for package
 import tmp from 'tmp-promise';
 import { afterAll } from 'vitest';
@@ -19,7 +19,7 @@ export async function generateFakeFiles(totalMB = 100, fileSizeInBytes = 5) {
 
   for (let i = 1; i <= totalFiles; i++) {
     const fileName = path.join(tempDir, `file_${i}.txt`);
-    fs.writeFileSync(fileName, data);
+    writeFileSync(fileName, data);
     filePaths.push(fileName);
   }
 
@@ -35,8 +35,8 @@ export function setupTmpDir() {
   }
 
   const cwd = path.join(tempRoot.name, String(tempNumber++));
-  fs.mkdirpSync(cwd);
-  return fs.realpathSync(cwd);
+  mkdirSync(cwd, { recursive: true });
+  return realpathSync(cwd);
 }
 
 export function cleanupFixtures() {
