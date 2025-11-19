@@ -1,4 +1,4 @@
-import { lstatSync } from 'fs-extra';
+import { lstatSync } from 'node:fs';
 import { isAbsolute, join, relative, sep } from 'path';
 import { hash, hashes, mapToObject } from './utils/hashes';
 import { upload } from './upload';

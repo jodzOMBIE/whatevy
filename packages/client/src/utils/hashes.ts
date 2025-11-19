@@ -1,5 +1,5 @@
-import { createHash } from 'crypto';
-import fs from 'fs-extra';
+import { createHash } from 'node:crypto';
+import { lstat, readFile, readlink } from 'node:fs/promises';
 import { Sema } from 'async-sema';
 
 export interface DeploymentFile {
@@ -51,7 +51,7 @@ export async function hashes(
     files.map(async (name: string): Promise<void> => {
       await semaphore.acquire();
 
-      const stat = await fs.lstat(name);
+      const stat = await lstat(name);
       const mode = stat.mode;
 
       let data: Buffer | undefined;
@@ -61,10 +61,10 @@ export async function hashes(
 
       if (!isDirectory) {
         if (stat.isSymbolicLink()) {
-          const link = await fs.readlink(name);
+          const link = await readlink(name);
           data = Buffer.from(link, 'utf8');
         } else {
-          data = await fs.readFile(name);
+          data = await readFile(name);
         }
         h = hash(data);
       }

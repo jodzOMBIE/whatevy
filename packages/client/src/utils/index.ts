@@ -7,7 +7,7 @@ import { pkgVersion } from '../pkg';
 import { NowBuildError } from '@vercel/build-utils';
 import { VercelClientOptions, VercelConfig } from '../types';
 import { Sema } from 'async-sema';
-import { readFile } from 'fs-extra';
+import { readFile } from 'node:fs/promises';
 import readdir from './readdir-recursive';
 import {
   findConfig as findMicrofrontendsConfig,

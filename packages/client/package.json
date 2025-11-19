@@ -26,7 +26,6 @@
   },
   "devDependencies": {
     "@types/async-retry": "1.4.5",
-    "@types/fs-extra": "7.0.0",
     "@types/jest": "27.4.1",
     "@types/minimatch": "3.0.5",
     "@types/ms": "0.7.30",
@@ -45,7 +44,6 @@
     "@vercel/routing-utils": "5.2.2",
     "async-retry": "1.2.3",
     "async-sema": "3.0.0",
-    "fs-extra": "8.0.1",
     "ignore": "4.0.6",
     "minimatch": "5.0.1",
     "ms": "2.1.2",

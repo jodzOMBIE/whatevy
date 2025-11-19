@@ -7,7 +7,6 @@ env:
   TURBO_REMOTE_ONLY: 'true'
   TURBO_TEAM: 'vercel'
   TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
-  NODE_VERSION: '22'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -26,9 +25,10 @@ jobs:
           token: ${{ secrets.GH_TOKEN_PULL_REQUESTS }}
       - run: git fetch origin ${{ github.event.pull_request.head.sha }}:pr-${{ github.event.pull_request.number }}
       - run: git checkout pr-${{ github.event.pull_request.number }}
-      - name: install pnpm@8.3.1
-        run: npm i -g pnpm@8.3.1
-      - run: pnpm install
+
+      - name: Setup Node and Install Dependencies
+        uses: ./.github/composite-actions/install
+
       # Enforce a changeset file to be present
       - run: pnpm exec changeset status --since=main
 
@@ -39,12 +39,8 @@ jobs:
     if: github.event_name == 'pull_request' && github.event.pull_request.title != 'Version Packages'
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-      - name: install pnpm@8.3.1
-        run: npm i -g pnpm@8.3.1
-      - run: pnpm install
+      - name: Setup Node and Install Dependencies
+        uses: ./.github/composite-actions/install
       - run: pnpm run lint
       - run: pnpm run prettier-check
       - run: pnpm run build

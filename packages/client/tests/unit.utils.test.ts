@@ -1,5 +1,5 @@
-import { join, resolve } from 'path';
-import fs from 'fs-extra';
+import { join, resolve } from 'node:path';
+import { lstat, mkdir } from 'node:fs/promises';
 import { buildFileTree } from '../src/utils';
 import { describe, expect, it } from 'vitest';
 
@@ -48,7 +48,7 @@ describe('buildFileTree()', () => {
     const cwd = fixture('symlinks');
 
     // Also add an empty directory to make sure it's included
-    await fs.mkdirp(join(cwd, 'empty'));
+    await mkdir(join(cwd, 'empty'), { recursive: true });
 
     const { fileList } = await buildFileTree(cwd, { isDirectory: true }, noop);
 
@@ -64,8 +64,8 @@ describe('buildFileTree()', () => {
     );
 
     const [folderLinkPath, indexLinkPath] = await Promise.all([
-      fs.lstat(join(cwd, 'folder-link')),
-      fs.lstat(join(cwd, 'index-link.txt')),
+      lstat(join(cwd, 'folder-link')),
+      lstat(join(cwd, 'index-link.txt')),
     ]);
     expect(folderLinkPath.isSymbolicLink());
     expect(folderLinkPath.isDirectory());
