@@ -169,7 +169,7 @@ jobs:
       # this can be removed once https://github.com/yarnpkg/yarn/issues/9015 is resolved
       - name: install yarn@1.22.19
         run: |
-          npm i -g yarn@1.22.19 --force
+          corepack prepare yarn@1.22.19 --activate
           echo "yarn version: $(yarn --version)"
 
       - name: Build ${{matrix.packageName}} and all its dependencies
