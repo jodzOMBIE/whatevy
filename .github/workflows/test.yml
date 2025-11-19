@@ -168,7 +168,9 @@ jobs:
       # yarn 1.22.21 introduced a Corepack bug when running tests.
       # this can be removed once https://github.com/yarnpkg/yarn/issues/9015 is resolved
       - name: install yarn@1.22.19
-        run: npm i -g yarn@1.22.19
+        run: |
+          pnpm i -g yarn@1.22.19
+          echo "yarn version: $(corepack --version)"
 
       - name: Build ${{matrix.packageName}} and all its dependencies
         run: node utils/gen.js && node_modules/.bin/turbo run build --cache-dir=".turbo" --log-order=stream --filter=${{matrix.packageName}}...
