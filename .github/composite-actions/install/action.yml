@@ -1,0 +1,35 @@
+name: Setup Node and Install Dependencies
+description: Setup Node.js using .nvmrc and installs pnpm dependencies
+
+inputs:
+  node-version:
+    description: 'Node.js version to use (overrides .nvmrc if provided)'
+    required: false
+
+runs:
+  using: composite
+  steps:
+    - name: Setup Node
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ inputs.node-version }}
+        node-version-file: ${{ inputs.node-version == '' && '.nvmrc' || '' }}
+
+    - name: Install corepack@0.31
+      shell: bash
+      run: |
+        npm install -g corepack@0.31
+        echo "corepack version: $(corepack --version)"
+
+    - name: corepack enable (pnpm)
+      shell: bash
+      run: corepack enable
+
+    - name: Print pnpm version
+      shell: bash
+      run: |
+        echo "pnpm version after corepack enable: $(pnpm --version)"
+
+    - name: Install Dependencies
+      shell: bash
+      run: pnpm install --frozen-lockfile
